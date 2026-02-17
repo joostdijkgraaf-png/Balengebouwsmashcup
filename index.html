@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balengebouw Smashcup 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏓 Balengebouw Smashcup 2026</h1>
+            <p>Het pingpongtoernooi van het Balengebouw</p>
+            <div class="live-indicator">
+                <span class="pulse"></span>
+                <span>Live Updates</span>
+            </div>
+        </div>
+
+        <div class="nav">
+            <button onclick="showSection('overview')" class="active" data-section="overview">Overzicht</button>
+            <button onclick="showSection('pouleA')" data-section="pouleA">Poule A</button>
+            <button onclick="showSection('pouleB')" data-section="pouleB">Poule B</button>
+            <button onclick="showSection('pouleC')" data-section="pouleC">Poule C</button>
+            <button onclick="showSection('pouleD')" data-section="pouleD">Poule D</button>
+            <button onclick="showSection('knockout')" data-section="knockout">Kruisfinales</button>
+            <button onclick="showSection('input')" data-section="input">Uitslag Invoeren</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <h2>Welkom bij de Balengebouw Smashcup! 🏓</h2>
+                <p class="intro">
+                    Een laagdrempelig pingpongtoernooi om collega's te leren kennen — en misschien wel te eindigen als pingpongkoning(in) van het Balengebouw.
+                </p>
+                
+                <div class="prize-box">
+                    <h3>🏆 Prijs voor de winnaar:</h3>
+                    <p class="prize-amount">€50 Decathlon tegoedbon + Eeuwige roem!</p>
+                </div>
+
+                <div class="rules-box">
+                    <h3>📋 Spelregels:</h3>
+                    <ul>
+                        <li><strong>Best of 3 sets</strong></li>
+                        <li>Set 1 en 2: tot <strong>21 punten</strong></li>
+                        <li>Set 3 (beslissend): tot <strong>11 punten</strong></li>
+                        <li>Minimaal 2 punten verschil om te winnen</li>
+                    </ul>
+                </div>
+
+                <h3>Toernooi-opzet:</h3>
+                <ol class="tournament-steps">
+                    <li><strong>Poulefase:</strong> 4 poules, iedereen speelt tegen elkaar in de poule</li>
+                    <li><strong>Kruisfinales:</strong> De beste 2 van elke poule gaan door naar knock-out fase</li>
+                    <li><strong>Finale:</strong> De ultieme strijd om de titel!</li>
+                </ol>
+
+                <h3>Deelnemers (17):</h3>
+                <div class="poules-grid">
+                    <div class="poule-card">
+                        <strong>Poule A (5)</strong><br>
+                        <small>Maarten, Ravand, Lucien, Frank, Arent</small>
+                    </div>
+                    <div class="poule-card">
+                        <strong>Poule B (4)</strong><br>
+                        <small>Chiel, Sam, Martijn, Raymond</small>
+                    </div>
+                    <div class="poule-card">
+                        <strong>Poule C (4)</strong><br>
+                        <small>Daan, Niels, Ferry, Aileen</small>
+                    </div>
+                    <div class="poule-card">
+                        <strong>Poule D (4)</strong><br>
+                        <small>Joost, Sander, Tim, Stan</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poule A -->
+            <div id="pouleA" class="section">
+                <div class="poule">
+                    <h2>Poule A (5 spelers)</h2>
+                    
+                    <h3>Stand:</h3>
+                    <div class="table-container">
+                        <table class="poule-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Naam</th>
+                                    <th>Bedrijf</th>
+                                    <th>Gesp.</th>
+                                    <th>Gew.</th>
+                                    <th>Verl.</th>
+                                    <th>Sets +/-</th>
+                                    <th>Pnt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standingsA">
+                                <tr><td colspan="8" class="loading">Laden...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Wedstrijden:</h3>
+                    <div id="matchesA" class="matches-container">
+                        <div class="loading">Laden...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poule B -->
+            <div id="pouleB" class="section">
+                <div class="poule">
+                    <h2>Poule B (4 spelers)</h2>
+                    
+                    <h3>Stand:</h3>
+                    <div class="table-container">
+                        <table class="poule-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Naam</th>
+                                    <th>Bedrijf</th>
+                                    <th>Gesp.</th>
+                                    <th>Gew.</th>
+                                    <th>Verl.</th>
+                                    <th>Sets +/-</th>
+                                    <th>Pnt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standingsB">
+                                <tr><td colspan="8" class="loading">Laden...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Wedstrijden:</h3>
+                    <div id="matchesB" class="matches-container">
+                        <div class="loading">Laden...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poule C -->
+            <div id="pouleC" class="section">
+                <div class="poule">
+                    <h2>Poule C (4 spelers)</h2>
+                    
+                    <h3>Stand:</h3>
+                    <div class="table-container">
+                        <table class="poule-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Naam</th>
+                                    <th>Bedrijf</th>
+                                    <th>Gesp.</th>
+                                    <th>Gew.</th>
+                                    <th>Verl.</th>
+                                    <th>Sets +/-</th>
+                                    <th>Pnt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standingsC">
+                                <tr><td colspan="8" class="loading">Laden...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Wedstrijden:</h3>
+                    <div id="matchesC" class="matches-container">
+                        <div class="loading">Laden...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poule D -->
+            <div id="pouleD" class="section">
+                <div class="poule">
+                    <h2>Poule D (4 spelers)</h2>
+                    
+                    <h3>Stand:</h3>
+                    <div class="table-container">
+                        <table class="poule-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Naam</th>
+                                    <th>Bedrijf</th>
+                                    <th>Gesp.</th>
+                                    <th>Gew.</th>
+                                    <th>Verl.</th>
+                                    <th>Sets +/-</th>
+                                    <th>Pnt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standingsD">
+                                <tr><td colspan="8" class="loading">Laden...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Wedstrijden:</h3>
+                    <div id="matchesD" class="matches-container">
+                        <div class="loading">Laden...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knockout Phase -->
+            <div id="knockout" class="section">
+                <h2>Kruisfinales 🏆</h2>
+                <p class="knockout-intro">De beste 2 van elke poule gaan door naar de knock-out fase!</p>
+
+                <div class="bracket">
+                    <div class="bracket-round">
+                        <h3>Kwartfinales</h3>
+                        <div class="bracket-match" id="qf1">
+                            <div class="bracket-label">1e Poule A vs 2e Poule B</div>
+                            <div id="qf1-result" class="bracket-result"></div>
+                        </div>
+                        <div class="bracket-match" id="qf2">
+                            <div class="bracket-label">1e Poule B vs 2e Poule A</div>
+                            <div id="qf2-result" class="bracket-result"></div>
+                        </div>
+                        <div class="bracket-match" id="qf3">
+                            <div class="bracket-label">1e Poule C vs 2e Poule D</div>
+                            <div id="qf3-result" class="bracket-result"></div>
+                        </div>
+                        <div class="bracket-match" id="qf4">
+                            <div class="bracket-label">1e Poule D vs 2e Poule C</div>
+                            <div id="qf4-result" class="bracket-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-round">
+                        <h3>Halve Finales</h3>
+                        <div class="bracket-match" id="sf1">
+                            <div class="bracket-label">Winnaar QF1 vs Winnaar QF2</div>
+                            <div id="sf1-result" class="bracket-result"></div>
+                        </div>
+                        <div class="bracket-match" id="sf2">
+                            <div class="bracket-label">Winnaar QF3 vs Winnaar QF4</div>
+                            <div id="sf2-result" class="bracket-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-round">
+                        <h3>Finales</h3>
+                        <div class="bracket-match final-match" id="final">
+                            <div class="bracket-label">🏆 FINALE 🏆</div>
+                            <div id="final-result" class="bracket-result"></div>
+                        </div>
+                        <div class="bracket-match" id="third">
+                            <div class="bracket-label">🥉 3e/4e Plaats</div>
+                            <div id="third-result" class="bracket-result"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="champion" class="champion-box" style="display: none;">
+                    <div class="trophy">🏆</div>
+                    <h2>KAMPIOEN!</h2>
+                    <p class="champion-name" id="championName"></p>
+                    <p class="champion-subtitle">Pingpongkoning(in) van het Balengebouw 2026!</p>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div id="input" class="section">
+                <div id="loginForm" class="login-form">
+                    <h2>Uitslag Invoeren</h2>
+                    <p class="login-intro">Voer het wachtwoord in om uitslagen te kunnen invoeren.</p>
+                    <div class="input-group">
+                        <label>Wachtwoord:</label>
+                        <input type="password" id="password" placeholder="Wachtwoord">
+                    </div>
+                    <button class="btn" onclick="login()">Inloggen</button>
+                    <div id="loginError" style="display: none;" class="alert alert-error">
+                        Onjuist wachtwoord!
+                    </div>
+                </div>
+
+                <div id="inputForm" style="display: none;">
+                    <h2>Uitslag Invoeren</h2>
+                    <div id="inputAlert"></div>
+                    
+                    <div class="input-group">
+                        <label>Wedstrijd Type:</label>
+                        <select id="matchType" onchange="updateMatchSelect()">
+                            <option value="">-- Selecteer type --</option>
+                            <option value="poule">Poulefase</option>
+                            <option value="knockout">Kruisfinale</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="pouleSelect" style="display: none;">
+                        <label>Poule:</label>
+                        <select id="poule" onchange="updateMatchList()">
+                            <option value="">-- Selecteer poule --</option>
+                            <option value="A">Poule A</option>
+                            <option value="B">Poule B</option>
+                            <option value="C">Poule C</option>
+                            <option value="D">Poule D</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="matchSelect" style="display: none;">
+                        <label>Wedstrijd:</label>
+                        <select id="match" onchange="showScoreInputs()">
+                            <option value="">-- Selecteer wedstrijd --</option>
+                        </select>
+                    </div>
+
+                    <div id="scoreInputs" style="display: none;">
+                        <h3>Voer de uitslag in</h3>
+                        
+                        <div class="player-names" id="playerNames">
+                            <!-- Filled by JavaScript -->
+                        </div>
+
+                        <p class="score-info">
+                            <strong>Let op:</strong> Set 1 & 2 tot 21 punten, Set 3 tot 11 punten (minimaal 2 punten verschil)
+                        </p>
+                        
+                        <div class="score-input">
+                            <label>Set 1 (tot 21):</label>
+                            <input type="number" id="p1s1" min="0" max="30" placeholder="Speler 1">
+                            <span class="score-separator">-</span>
+                            <input type="number" id="p2s1" min="0" max="30" placeholder="Speler 2">
+                        </div>
+
+                        <div class="score-input">
+                            <label>Set 2 (tot 21):</label>
+                            <input type="number" id="p1s2" min="0" max="30" placeholder="Speler 1">
+                            <span class="score-separator">-</span>
+                            <input type="number" id="p2s2" min="0" max="30" placeholder="Speler 2">
+                        </div>
+
+                        <div class="score-input">
+                            <label>Set 3 (tot 11, optioneel):</label>
+                            <input type="number" id="p1s3" min="0" max="20" placeholder="Speler 1">
+                            <span class="score-separator">-</span>
+                            <input type="number" id="p2s3" min="0" max="20" placeholder="Speler 2">
+                        </div>
+
+                        <button class="btn btn-success" onclick="submitScore()">Uitslag Opslaan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
